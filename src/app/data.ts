@@ -28,10 +28,10 @@ export const projects: Project[] = [
     context: 'Capgemini America',
     stack: ['React', 'SFCC', 'uSchedule API', 'Bootstrap'],
     overview:
-      'A booking experience that brings golf fittings and lessons into a high-traffic commerce platform.',
+      'A booking flow for golf fittings and lessons within a high-traffic commerce platform.',
     outcome:
-      'Delivered a responsive scheduling workflow integrated with Salesforce Commerce Cloud and the existing storefront experience.',
-    credit: 'Work completed as part of the Capgemini delivery team.',
+      'Connected React, Salesforce Commerce Cloud, and uSchedule in one responsive experience.',
+    credit: 'Built with the Capgemini delivery team.',
     galleryImages: [
       '/screenshots/pga.png',
       '/projects/pga.png',
@@ -39,9 +39,9 @@ export const projects: Project[] = [
       '/projects/pga-5.png',
     ],
     contributions: [
-      'Led development of the React booking interface and customer journey',
-      'Integrated Salesforce Commerce Cloud with the uSchedule API',
-      'Created a responsive, accessible flow for fittings and lessons',
+      'Led the React booking experience',
+      'Connected Salesforce Commerce Cloud with uSchedule',
+      'Built an accessible flow for fittings and lessons',
     ],
   },
   {
@@ -55,19 +55,19 @@ export const projects: Project[] = [
     context: 'Deckers Outdoor',
     stack: ['SFRA', 'JavaScript', 'ISML', 'Commerce Cloud'],
     overview:
-      'Commerce features delivered within the shared platform powering Deckers\' North American brand portfolio.',
+      'Commerce features for the shared platform behind Deckers\' North American brands.',
     outcome:
-      'Supported production storefront experiences while leading the pre-checkout team across multiple Deckers brands.',
-    credit: 'Work completed in-house at Deckers Outdoor.',
+      'Shipped production storefront work while leading the pre-checkout team.',
+    credit: 'Built in-house at Deckers Outdoor.',
     galleryImages: [
       '/screenshots/ugg.png',
       '/projects/ugg.png',
       '/projects/ugg-1.png',
     ],
     contributions: [
-      'Delivered reusable storefront features across a multi-brand SFRA platform',
-      'Led a team of in-house engineers and delivery partners',
-      'Translated product requirements into clear, achievable technical work',
+      'Built reusable features for a multi-brand SFRA platform',
+      'Led internal engineers and delivery partners',
+      'Turned product requirements into clear technical plans',
     ],
   },
   {
@@ -81,10 +81,10 @@ export const projects: Project[] = [
     context: 'Capgemini America',
     stack: ['Next.js', 'Contentstack', 'Material UI', 'React Hook Form'],
     overview:
-      'A flexible global form system designed for regional content, validation, and consistent brand presentation.',
+      'A reusable form system for regional content, validation, and brand consistency.',
     outcome:
-      'Created reusable contact and warranty experiences that could adapt to the needs of multiple international regions.',
-    credit: 'Work completed as part of the Capgemini delivery team.',
+      'Made contact and warranty flows easier to adapt across global markets.',
+    credit: 'Built with the Capgemini delivery team.',
     galleryImages: [
       '/screenshots/asics.png',
       '/projects/asics.png',
@@ -92,9 +92,9 @@ export const projects: Project[] = [
       '/projects/asics-2.png',
     ],
     contributions: [
-      'Built dynamic forms with Next.js, React Hook Form, and Material UI',
-      'Connected the experience to Contentstack for regional content control',
-      'Established reusable patterns for validation and interface consistency',
+      'Built dynamic forms with Next.js and Material UI',
+      'Connected regional content through Contentstack',
+      'Standardized validation and interface patterns',
     ],
   },
   {
@@ -108,10 +108,10 @@ export const projects: Project[] = [
     context: 'prAna / Columbia Sportswear',
     stack: ['SFCC', 'AEM', 'JavaScript', 'Optimizely'],
     overview:
-      'A long-term commerce modernization spanning storefront migration, shopping tools, editorial experiences, and CMS workflows.',
+      'A commerce modernization spanning migration, shopping tools, editorial content, and CMS workflows.',
     outcome:
-      'Helped move the brand onto Salesforce Commerce Cloud while giving the commerce team faster ways to publish and test content.',
-    credit: 'Work completed in-house at prAna Living.',
+      'Moved the brand to Salesforce Commerce Cloud and streamlined publishing and testing.',
+    credit: 'Built in-house at prAna Living.',
     galleryImages: [
       '/screenshots/prana.png',
       '/projects/prana.png',
@@ -120,9 +120,9 @@ export const projects: Project[] = [
       '/projects/prana-3.png',
     ],
     contributions: [
-      'Contributed to the migration from Magento to Salesforce Commerce Cloud',
-      'Built shopping tools, fit guides, microsites, and editorial experiences',
-      'Created CMS workflows in AEM and supported Optimizely testing',
+      'Helped migrate Magento to Salesforce Commerce Cloud',
+      'Built shopping tools, fit guides, and editorial experiences',
+      'Created AEM workflows and supported Optimizely testing',
     ],
   },
   {
@@ -136,10 +136,10 @@ export const projects: Project[] = [
     context: 'Capgemini America',
     stack: ['SFRA', 'Apple Pay', 'JavaScript', 'Postman'],
     overview:
-      'Front-end commerce work focused on cohesive branded experiences, reliable checkout behavior, and reusable standards.',
+      'SFRA storefront and checkout work focused on polish, reliability, and reuse.',
     outcome:
-      'Supported a polished storefront experience and helped deliver a secure Apple Pay integration within SFRA checkout.',
-    credit: 'Work completed as part of the Capgemini delivery team.',
+      'Helped deliver secure Apple Pay checkout and stronger frontend standards.',
+    credit: 'Built with the Capgemini delivery team.',
     galleryImages: [
       '/screenshots/disney.png',
       '/projects/disney.png',
@@ -149,9 +149,9 @@ export const projects: Project[] = [
       '/projects/disney-4.png',
     ],
     contributions: [
-      'Developed and refined reusable SFRA interface components',
-      'Led Apple Pay integration work and validated payment requests',
-      'Helped establish frontend standards through a shared style guide',
+      'Built reusable SFRA interface components',
+      'Led and validated the Apple Pay integration',
+      'Established shared frontend standards',
     ],
   },
   {
@@ -165,11 +165,11 @@ export const projects: Project[] = [
     context: 'REN Athletics / Elyon Technology',
     stack: ['React', 'TypeScript', 'Django', 'PostgreSQL'],
     overview:
-      'A production platform that turns custom uniform artwork, roster data, and sizing rules into reviewable, print-ready files.',
+      'A production platform that turns uniform artwork and roster data into print-ready files.',
     outcome:
-      'Brought template setup, order intake, live personalization, asset libraries, and production files into one operational workspace for sales and factory teams.',
+      'Unified templates, personalization, assets, orders, and production output in one workspace.',
     credit:
-      'Internal platform built for REN Athletics through Elyon Technology. Screens shown use local test data.',
+      'Built for REN Athletics through Elyon Technology. Screens use local test data.',
     galleryImages: [
       '/projects/inkfire/template-workspace.png',
       '/projects/inkfire/personalization-editor.png',
@@ -178,9 +178,9 @@ export const projects: Project[] = [
       '/projects/inkfire/font-library.png',
     ],
     contributions: [
-      'Led full-stack product development across the React interface, Django services, and production data model',
-      'Designed a live garment-personalization workspace for names, numbers, placement controls, and paired uniform pieces',
-      'Built document-processing workflows that validate source artwork and generate consistent production files across roster and size runs',
+      'Led the React, Django, and data architecture',
+      'Designed live garment-personalization tools',
+      'Automated artwork validation and production files',
     ],
   },
   {
@@ -195,10 +195,10 @@ export const projects: Project[] = [
     url: 'https://www.groovemotiverecs.com/',
     stack: ['React', 'Three.js', 'GSAP', 'WebGL'],
     overview:
-      'An immersive digital home for an independent Los Angeles record label, spanning releases, events, video, and an explorable 3D listening room.',
+      'An immersive site for a Los Angeles record label, with releases, events, video, and a 3D listening room.',
     outcome:
-      'Created a distinctive, responsive label experience that turns the music catalog into a visual world fans can browse, watch, and explore.',
-    credit: 'Independent client engagement delivered through Chize LLC.',
+      'Turned the music catalog into a responsive visual world fans can explore.',
+    credit: 'Independent client work through Chize LLC.',
     galleryImages: [
       '/projects/groove-motive/hero.jpg',
       '/projects/groove-motive/gallery-controls.jpg',
@@ -208,9 +208,9 @@ export const projects: Project[] = [
       '/projects/groove-motive/about.jpg',
     ],
     contributions: [
-      'Led interface design and frontend development across the label, release, event, and video experiences',
-      'Built an interactive WebGL listening room that turns album artwork into an explorable music archive',
-      'Combined React, Three.js, and GSAP into a responsive experience with a clear, editorial visual system',
+      'Designed and built the core label experience',
+      'Created an interactive WebGL listening room',
+      'Built a responsive visual system with React, Three.js, and GSAP',
     ],
   },
   {
@@ -225,10 +225,10 @@ export const projects: Project[] = [
     url: 'https://thereisalightfoundation.org/',
     stack: ['Next.js', 'Payload CMS', 'MongoDB', 'Responsive UI'],
     overview:
-      'A content-rich nonprofit platform connecting scholarship applicants with resources while giving the foundation a clear way to communicate its mission and impact.',
+      'A nonprofit platform for scholarships, resources, stories, and impact.',
     outcome:
-      'Delivered a responsive public experience and custom publishing system for programs, scholar stories, impact reporting, and a media-rich grant application workflow.',
-    credit: 'Independent client engagement delivered through Chize LLC.',
+      'Paired a responsive public site with custom publishing and grant workflows.',
+    credit: 'Independent client work through Chize LLC.',
     galleryImages: [
       '/projects/there-is-a-light/hero.jpg',
       '/projects/there-is-a-light/mission.jpg',
@@ -238,9 +238,9 @@ export const projects: Project[] = [
       '/projects/there-is-a-light/grant-process.jpg',
     ],
     contributions: [
-      'Designed and built the responsive Next.js experience and a custom Payload CMS publishing workflow',
-      'Structured flexible content for programs, impact reporting, scholar profiles, testimonials, and supporting pages',
-      'Created clear user journeys for grant applications, video submissions, donations, and success stories',
+      'Built the Next.js site and Payload CMS',
+      'Modeled programs, reports, profiles, and testimonials',
+      'Simplified applications, video submissions, and donations',
     ],
   },
   {
@@ -254,10 +254,10 @@ export const projects: Project[] = [
     context: 'Independent engagement',
     stack: ['Shopify', 'Liquid', 'JavaScript', 'CMS'],
     overview:
-      'A custom Shopify storefront translating an established mission-driven brand into a flexible commerce experience.',
+      'A custom Shopify storefront for a mission-driven brand.',
     outcome:
-      'Launched a tailored theme with reusable publishing tools and brand-specific interactions.',
-    credit: 'Direct independent client engagement.',
+      'Created a tailored theme with flexible publishing tools and branded interactions.',
+    credit: 'Direct independent client work.',
     galleryImages: [
       '/screenshots/sackcloth.png',
       '/projects/sackcloth.png',
@@ -266,9 +266,9 @@ export const projects: Project[] = [
       '/projects/sackcloth-3.png',
     ],
     contributions: [
-      'Developed a custom Shopify theme with Liquid',
-      'Created reusable content-management sections for the client team',
-      'Extended the visual system with custom interactions and components',
+      'Built a custom Shopify theme with Liquid',
+      'Created reusable publishing sections',
+      'Added branded interactions and components',
     ],
   },
 ];

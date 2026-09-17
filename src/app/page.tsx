@@ -51,15 +51,15 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.45, ease }}
-      className="fixed inset-0 z-[60] overflow-y-auto bg-[#101010] text-white"
+      className="case-study-modal fixed inset-0 z-[60] overflow-y-auto overscroll-contain bg-[#101010] text-white"
     >
       <CloseButton onClick={onClose} label={`Close ${project.name} case study`} />
 
       <div className="mx-auto min-h-screen max-w-[1500px] px-5 pb-24 pt-24 sm:px-10 sm:pt-28 lg:px-16">
         <motion.div
-          initial={{ y: 42, opacity: 0 }}
+          initial={{ y: 20, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
-          transition={{ duration: 0.8, ease }}
+          transition={{ duration: 0.5, ease }}
         >
           <div className="mb-7 flex items-center justify-between border-b border-white/15 pb-4 font-mono text-[10px] uppercase tracking-[0.22em] text-white/70 sm:text-xs">
             <span>Case {project.index}</span>
@@ -121,10 +121,10 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
           {project.galleryImages.map((src, index) => (
             <motion.figure
               key={src}
-              initial={{ y: 50, opacity: 0 }}
-              whileInView={{ y: 0, opacity: 1 }}
+              initial={{ opacity: 0 }}
+              whileInView={{ opacity: 1 }}
               viewport={{ once: true, margin: '-10%' }}
-              transition={{ duration: 0.8, ease }}
+              transition={{ duration: 0.45, ease }}
               className="relative aspect-[16/10] overflow-hidden bg-white/5 sm:aspect-[16/9]"
             >
               <Image
@@ -144,7 +144,7 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
 
         <div className="mt-20 grid gap-12 border-t border-white/15 pt-10 sm:mt-28 lg:grid-cols-[0.7fr_1.3fr] lg:gap-20">
           <div>
-            <p className="text-xs uppercase tracking-[0.24em] text-[#8fffe8]">Selected contribution</p>
+            <p className="text-xs uppercase tracking-[0.24em] text-[#8fffe8]">What I did</p>
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-white/65">{project.credit}</p>
           </div>
           <ol className="space-y-8">
@@ -167,7 +167,7 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
             href="mailto:dillonmarinez@gmail.com?subject=Project%20inquiry"
             className="group inline-flex items-center gap-3 border-b border-[#8fffe8] pb-2 text-sm uppercase tracking-[0.2em] text-[#8fffe8]"
           >
-            Start a conversation
+            Let&apos;s talk
             <span aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-1">↗</span>
           </a>
         </div>
@@ -186,7 +186,7 @@ function ProfileModal({ onClose }: { onClose: () => void }) {
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.45, ease }}
-      className="fixed inset-0 z-[60] overflow-y-auto bg-[#e8fffa] text-[#111]"
+      className="case-study-modal fixed inset-0 z-[60] overflow-y-auto overscroll-contain bg-[#e8fffa] text-[#111]"
     >
       <CloseButton onClick={onClose} label="Close profile" onLight />
 
@@ -220,10 +220,10 @@ function ProfileModal({ onClose }: { onClose: () => void }) {
           <div className="text-xs uppercase tracking-[0.22em] text-black/65">About</div>
           <div>
             <p className="max-w-4xl text-2xl font-extralight leading-snug sm:text-4xl">
-              Senior software engineer and technical lead with 10+ years building commerce platforms, internal tools, mobile applications, and digital products for major brands and growing organizations.
+              Senior software engineer and technical lead with 10+ years building commerce, internal tools, mobile apps, and digital products.
             </p>
             <p className="mt-8 max-w-3xl text-base leading-relaxed text-black/70 sm:text-lg">
-              I work across product thinking, frontend architecture, CMS platforms, APIs, performance, and delivery—turning complicated requirements into software that feels straightforward to use and maintain.
+              I turn complex product requirements into clear, maintainable software.
             </p>
           </div>
         </div>
@@ -260,10 +260,10 @@ function ProfileModal({ onClose }: { onClose: () => void }) {
           <div className="text-xs uppercase tracking-[0.22em] text-black/65">Independent practice</div>
           <div>
             <p className="max-w-4xl text-2xl font-extralight leading-snug sm:text-4xl">
-              Principal Consultant at Evara Group LLC, established 2025.
+              Principal Consultant at Evara Group LLC.
             </p>
             <p className="mt-6 max-w-2xl text-sm leading-relaxed text-black/68 sm:text-base">
-              Independent consulting engagements, contracts, and payments are handled through Evara Group LLC.
+              Independent consulting and contract work since 2025.
             </p>
           </div>
         </div>
@@ -302,6 +302,8 @@ export default function Home() {
   const [cursorLabel, setCursorLabel] = useState(false);
   const [cursorPosition, setCursorPosition] = useState({ x: 0, y: 0 });
   const sectionRefs = useRef<(HTMLElement | null)[]>([]);
+  const navigationTargetRef = useRef<number | null>(null);
+  const scrollAnimationRef = useRef<number | null>(null);
 
   useEffect(() => {
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -330,9 +332,12 @@ export default function Home() {
           .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
         if (!visible) return;
         const index = Number((visible.target as HTMLElement).dataset.index);
-        if (!Number.isNaN(index)) setActiveSlide(index);
+        if (Number.isNaN(index)) return;
+        const navigationTarget = navigationTargetRef.current;
+        if (navigationTarget !== null && navigationTarget !== index) return;
+        setActiveSlide(index);
       },
-      { threshold: [0.35, 0.55, 0.75] },
+      { rootMargin: '-45% 0px -45% 0px', threshold: 0 },
     );
 
     sectionRefs.current.forEach((section) => section && observer.observe(section));
@@ -357,8 +362,63 @@ export default function Home() {
     return () => window.removeEventListener('keydown', handleEscape);
   }, []);
 
+  useEffect(() => {
+    const cancelProgrammaticScroll = () => {
+      if (scrollAnimationRef.current !== null) {
+        window.cancelAnimationFrame(scrollAnimationRef.current);
+        scrollAnimationRef.current = null;
+        navigationTargetRef.current = null;
+      }
+    };
+
+    window.addEventListener('wheel', cancelProgrammaticScroll, { passive: true });
+    window.addEventListener('touchstart', cancelProgrammaticScroll, { passive: true });
+    return () => {
+      cancelProgrammaticScroll();
+      window.removeEventListener('wheel', cancelProgrammaticScroll);
+      window.removeEventListener('touchstart', cancelProgrammaticScroll);
+    };
+  }, []);
+
   const scrollToProject = (index: number) => {
-    sectionRefs.current[index]?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    const section = sectionRefs.current[index];
+    if (!section) return;
+
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    setActiveSlide(index);
+    navigationTargetRef.current = index;
+
+    if (scrollAnimationRef.current !== null) {
+      window.cancelAnimationFrame(scrollAnimationRef.current);
+    }
+
+    const startY = window.scrollY;
+    const targetY = startY + section.getBoundingClientRect().top;
+    const distance = targetY - startY;
+
+    if (reducedMotion || Math.abs(distance) < 2) {
+      window.scrollTo(0, targetY);
+      navigationTargetRef.current = null;
+      return;
+    }
+
+    const duration = Math.min(650, Math.max(400, Math.abs(distance) * 0.08));
+    const startedAt = window.performance.now();
+    const animateScroll = (timestamp: number) => {
+      const progress = Math.min((timestamp - startedAt) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      window.scrollTo(0, startY + distance * eased);
+
+      if (progress < 1) {
+        scrollAnimationRef.current = window.requestAnimationFrame(animateScroll);
+        return;
+      }
+
+      scrollAnimationRef.current = null;
+      navigationTargetRef.current = null;
+    };
+
+    scrollAnimationRef.current = window.requestAnimationFrame(animateScroll);
   };
 
   return (
@@ -441,10 +501,13 @@ export default function Home() {
                 <button
                   type="button"
                   onClick={() => scrollToProject(index)}
-                  aria-current={activeSlide === index ? 'true' : undefined}
+                  aria-current={activeSlide === index ? 'page' : undefined}
+                  aria-label={`Go to ${project.name}`}
                   className={`group flex max-w-[11rem] items-start gap-3 text-left text-xs font-extralight leading-snug transition ${activeSlide === index ? 'text-white' : 'text-white/55 hover:text-white/80'}`}
                 >
-                  <span className={`mt-[0.45rem] h-px shrink-0 transition-all duration-500 ${activeSlide === index ? 'w-6 bg-[#8fffe8]' : 'w-2 bg-white/40 group-hover:w-4'}`} />
+                  <span className="mt-[0.45rem] h-px w-6 shrink-0">
+                    <span className={`block h-full w-full origin-left transition-transform duration-300 ${activeSlide === index ? 'scale-x-100 bg-[#8fffe8]' : 'scale-x-[0.33] bg-white/40 group-hover:scale-x-[0.66]'}`} />
+                  </span>
                   {project.name}
                 </button>
               </li>
@@ -462,7 +525,7 @@ export default function Home() {
           </div>
         </aside>
 
-        <main className="relative z-10 snap-y snap-mandatory">
+        <main className="relative z-10">
           {projects.map((project, index) => (
             <section
               key={project.id}
@@ -470,12 +533,12 @@ export default function Home() {
                 sectionRefs.current[index] = element;
               }}
               data-index={index}
-              className="relative flex min-h-[100svh] snap-start items-center justify-center px-4 pb-24 pt-24 sm:px-20 sm:pb-20 sm:pt-28 lg:px-48"
+              className="relative flex min-h-[100svh] items-center justify-center px-4 pb-24 pt-24 sm:px-20 sm:pb-20 sm:pt-28 lg:px-48"
             >
               <motion.div
                 initial={false}
-                animate={activeSlide === index ? { opacity: 1, scale: 1 } : { opacity: 0.22, scale: 0.965 }}
-                transition={{ duration: 0.65, ease }}
+                animate={{ opacity: activeSlide === index ? 1 : 0.3 }}
+                transition={{ duration: 0.35, ease }}
                 className="w-full max-w-5xl"
               >
                 <div className="mb-4 flex items-end justify-between sm:mb-5">
@@ -522,7 +585,7 @@ export default function Home() {
 
         <div className="pointer-events-none fixed inset-x-6 bottom-[calc(1.5rem+env(safe-area-inset-bottom))] z-30 flex items-end justify-end gap-6 sm:bottom-5 lg:justify-between">
           <div className="hidden max-w-xs text-xs font-extralight leading-relaxed text-white/65 lg:block">
-            Commerce platforms, digital products, and systems built for real-world complexity.
+            Commerce, products, and tools built for real-world complexity.
           </div>
           <div className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-2 font-mono text-[9px] tracking-[0.18em] text-white/65 sm:flex">
             <span className="text-white">{String(activeSlide + 1).padStart(2, '0')}</span>

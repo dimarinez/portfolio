@@ -15,8 +15,13 @@
 
 html {
   background: var(--background);
-  scroll-behavior: smooth;
+  scroll-behavior: auto;
+  scrollbar-gutter: stable;
   scrollbar-color: rgba(143, 255, 232, 0.6) #171717;
+}
+
+.case-study-modal {
+  scrollbar-gutter: stable;
 }
 
 .selected-link {
