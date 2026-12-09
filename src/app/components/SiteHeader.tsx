@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { usePathname } from "next/navigation";
+import BrandSpark from "./BrandSpark";
 
 export default function SiteHeader() {
   const [open, setOpen] = useState(false);
@@ -80,7 +81,7 @@ export default function SiteHeader() {
           >
             Let’s talk
             <span className="contact-mark" aria-hidden="true">
-              ✳
+              <BrandSpark />
             </span>
           </a>
         </nav>

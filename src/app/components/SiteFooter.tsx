@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import BrandSpark from "./BrandSpark";
 export default function SiteFooter() {
   return (
     <footer id="contact" className="contact-section">
@@ -17,7 +18,7 @@ export default function SiteFooter() {
           <br />
           <span>it work.</span>
           <span className="contact-spark" aria-hidden="true">
-            ✳
+            <BrandSpark />
           </span>
         </a>
         <div className="contact-links">
