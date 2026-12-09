@@ -398,8 +398,10 @@ a:focus-visible {
   clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 22px, 100% 100%, 0 100%);
 }
 .booking-card .project-visual {
-  background: #dce2eb;
-  padding: 26px;
+  background: var(--acid);
+  padding: 0;
+  height: 460px;
+  min-height: 460px;
 }
 .visual-label {
   display: block;
@@ -1242,7 +1244,9 @@ a:focus-visible {
     height: 360px;
   }
   .booking-card .project-visual {
-    padding: 22px;
+    padding: 0;
+    height: auto;
+    min-height: 400px;
   }
   .visual-label {
     font-size: 35px;
@@ -1291,8 +1295,8 @@ a:focus-visible {
     margin-top: 15px;
   }
   .system-art {
-    margin-right: -70px;
-    transform: rotate(-3deg);
+    margin-right: 0;
+    transform: none;
   }
   .system-tag {
     font-size: 11px;

@@ -134,10 +134,6 @@ for (const project of projects) {
     `${project.id}: next-project link must lead to another project`,
   );
   assert.ok(
-    ["full", "paired"].includes(presentation.layout),
-    `${project.id}: unknown gallery layout`,
-  );
-  assert.ok(
     presentation.outcome?.trim(),
     `${project.id}: outcome heading missing`,
   );
@@ -303,6 +299,20 @@ for (const path of pages) {
   );
   const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map((match) => match[1]);
   assert.equal(new Set(ids).size, ids.length, `${path}: duplicate DOM ids`);
+  if (path.startsWith("/work/")) {
+    const projectImages = tags(html, "img").filter((image) =>
+      /(?:_next\/image|\/images\/|\/projects\/)/.test(image.src || ""),
+    );
+    assert.equal(
+      projectImages.length,
+      path === "/work/groove-motive" ? 1 : 0,
+      `${path}: project screenshots must stay on demand, except the Groove hero`,
+    );
+    assert.ok(
+      html.includes("Original screens"),
+      `${path}: supporting source material is missing`,
+    );
+  }
   const anchors = tags(html, "a");
   assert.ok(
     anchors.some((anchor) => anchor.href === "#main"),

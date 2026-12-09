@@ -95,6 +95,18 @@ export default function ImageInspector({
     }
   };
 
+  const preview = (
+    <Image
+      src={src}
+      alt={alt}
+      width={width}
+      height={height}
+      sizes={sizes}
+      priority={priority}
+      quality={95}
+    />
+  );
+
   return (
     <>
       <button
@@ -111,15 +123,7 @@ export default function ImageInspector({
           setOpen(true);
         }}
       >
-        <Image
-          src={src}
-          alt={alt}
-          width={width}
-          height={height}
-          sizes={sizes}
-          priority={priority}
-          quality={92}
-        />
+        {preview}
         <span className={styles.affordance} aria-hidden="true">
           Inspect <span>↗</span>
         </span>

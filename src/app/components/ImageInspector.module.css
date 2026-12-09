@@ -16,15 +16,14 @@
   height: auto;
 }
 .affordance {
-  position: absolute;
-  right: 16px;
-  bottom: 16px;
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: 24px;
   min-height: 44px;
   padding: 8px 15px;
-  border: 1px solid rgb(241 242 236 / 30%);
+  border: 0;
+  border-top: 1px solid rgb(241 242 236 / 30%);
   background: var(--ink);
   font-size: 13px;
   transition:
@@ -236,8 +235,6 @@
     margin-top: 8px;
   }
   .affordance {
-    right: 10px;
-    bottom: 10px;
     gap: 16px;
   }
 }

@@ -1,0 +1,780 @@
+.workMap {
+  --map-line: #b8bdb0;
+  margin: 0 0 52px;
+  min-width: 0;
+  color: var(--ink);
+}
+
+.illustrationLabel,
+.technical,
+.ordinal {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.illustrationLabel {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.registration {
+  display: inline-block;
+  position: relative;
+  flex: 0 0 16px;
+  width: 16px;
+  height: 16px;
+  color: currentColor;
+}
+
+.registration::before,
+.registration::after {
+  position: absolute;
+  content: "";
+  background: currentColor;
+}
+
+.registration::before {
+  width: 16px;
+  height: 1px;
+  top: 7px;
+  left: 0;
+}
+.registration::after {
+  width: 1px;
+  height: 16px;
+  top: 0;
+  left: 7px;
+}
+
+.board {
+  position: relative;
+  margin: 0;
+  border: 1px solid var(--map-line);
+  background: #e7e9e0;
+  min-width: 0;
+}
+
+.boardHeader {
+  padding: clamp(26px, 4.2vw, 64px);
+  border-bottom: 1px solid var(--map-line);
+}
+
+.boardHeader > .technical {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.boardHeader h2 {
+  max-width: 950px;
+  margin-top: 36px;
+  font-size: clamp(38px, 5.2vw, 76px);
+  line-height: 1;
+  letter-spacing: -0.055em;
+  text-wrap: balance;
+}
+.board h3 {
+  letter-spacing: -0.035em;
+  font-weight: 500;
+}
+.board ol,
+.board ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.board p {
+  text-wrap: pretty;
+}
+.caption {
+  max-width: 940px;
+  margin-top: 17px;
+  color: #54584e;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* Deckers: independently useful features meet a common foundation. */
+.deckersDiagram {
+  padding: 34px clamp(26px, 4.2vw, 64px) 0;
+}
+.featureColumns {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: 20px !important;
+}
+.featureColumns li {
+  position: relative;
+  min-width: 0;
+  padding: 22px 22px 52px 0;
+  border-top: 1px solid var(--ink);
+}
+.featureColumns li + li {
+  padding-left: 28px;
+  border-left: 1px solid var(--map-line);
+}
+.featureColumns li::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 24px;
+  width: 1px;
+  height: 26px;
+  background: var(--ink);
+}
+.featureColumns h3 {
+  margin-top: 26px;
+  font-size: clamp(25px, 2.8vw, 41px);
+  line-height: 1.08;
+}
+.platform {
+  display: flex;
+  align-items: center;
+  gap: 35px;
+  padding: 28px 30px 30px;
+  background: var(--acid);
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+}
+.platform strong {
+  font-size: clamp(58px, 9vw, 128px);
+  font-weight: 500;
+  letter-spacing: -0.07em;
+  line-height: 0.85;
+}
+.platform p {
+  font-size: 18px;
+  line-height: 1.35;
+}
+.platformMark {
+  margin-left: auto;
+  font-size: 72px;
+  font-weight: 400;
+  line-height: 0.8;
+}
+.delivery {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  align-items: start;
+  gap: 30px;
+  padding: 27px 0 32px;
+}
+.delivery ol {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 28px;
+  row-gap: 10px;
+  font-size: 15px;
+}
+.delivery li + li::before {
+  content: "↳";
+  display: inline-block;
+  margin-right: 12px;
+}
+
+/* prAna: two facing pages, with equally deliberate public and internal work. */
+.prana .board {
+  background: var(--paper);
+}
+.pranaSpread {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.pranaSpread section {
+  position: relative;
+  min-width: 0;
+  padding: 32px clamp(26px, 4.2vw, 64px) 76px;
+}
+.shopperSide {
+  background: var(--ink);
+  color: var(--paper);
+}
+.publisherSide {
+  background: var(--acid);
+}
+.pranaSpread h3 {
+  margin: 36px 0;
+  font-size: clamp(35px, 4vw, 60px);
+  line-height: 1.03;
+}
+.pranaSpread ul {
+  font-size: 17px;
+}
+.pranaSpread li {
+  padding: 12px 0;
+  border-top: 1px solid;
+}
+.shopperSide li {
+  border-color: #62645c;
+}
+.publisherSide li {
+  border-color: #a1b44f;
+}
+.spreadGlyph {
+  position: absolute;
+  bottom: 20px;
+  right: 28px;
+  font-size: 40px;
+  line-height: 1;
+}
+.pranaFoundation {
+  display: flex;
+  gap: 25px;
+  align-items: flex-start;
+  padding: 28px clamp(26px, 4.2vw, 64px);
+}
+.foundationSymbol {
+  font-size: 36px;
+  line-height: 1;
+}
+.pranaFoundation strong {
+  display: block;
+  font-size: 19px;
+  font-weight: 500;
+}
+.pranaFoundation p > span {
+  display: block;
+  margin-top: 5px;
+  font-size: 15px;
+  color: #54584e;
+}
+
+/* Disney: a technical plate separates interface work from integration work. */
+.disney .board {
+  --map-line: #55594f;
+  background: var(--ink);
+  color: var(--paper);
+}
+.disney .boardHeader > .technical {
+  color: var(--acid);
+}
+.disneyPlate {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+}
+.interfaceTrack,
+.paymentTrack {
+  min-width: 0;
+  padding: 36px clamp(26px, 4.2vw, 64px) 40px;
+}
+.interfaceTrack {
+  border-right: 1px solid var(--map-line);
+}
+.interfaceTrack h3 {
+  margin-top: 32px;
+  font-size: clamp(31px, 3.2vw, 49px);
+  line-height: 1.06;
+}
+.interfaceTrack > p:last-child {
+  font-size: 17px;
+  line-height: 1.6;
+}
+.componentBars {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 8px;
+  margin: 30px 0;
+  max-width: 310px;
+}
+.componentBars i {
+  height: 13px;
+  border: 1px solid #a9b09f;
+}
+.componentBars i:first-child {
+  background: var(--paper);
+}
+.componentBars i:last-child {
+  background: var(--acid);
+  border-color: var(--acid);
+}
+.paymentTitle {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 12px 24px;
+  padding: 28px 0 26px;
+}
+.paymentTitle h3 {
+  color: var(--acid);
+  font-size: clamp(38px, 4.8vw, 68px);
+  line-height: 1;
+  letter-spacing: -0.045em;
+}
+.paymentTitle > span {
+  font-size: 15px;
+}
+.exchange {
+  display: grid;
+  grid-template-columns: 1fr minmax(50px, 110px) 1fr;
+  align-items: center;
+  gap: 18px;
+  border-top: 1px solid var(--map-line);
+  border-bottom: 1px solid var(--map-line);
+  padding: 26px 0;
+}
+.exchange > span {
+  font-size: 15px;
+  line-height: 1.5;
+}
+.exchange > span:last-child {
+  text-align: right;
+}
+.exchange strong {
+  font-size: clamp(20px, 2.1vw, 30px);
+  font-weight: 500;
+  letter-spacing: -0.025em;
+}
+.exchange svg {
+  width: 100%;
+  height: auto;
+  stroke: var(--acid);
+  stroke-width: 1.5;
+}
+.validation {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-top: 26px;
+  font-size: 16px;
+}
+.validation .registration {
+  color: var(--acid);
+}
+.validation strong {
+  font-weight: 500;
+}
+
+/* The foundation: an editorial index, not an invented database schema. */
+.there-is-a-light .board {
+  background: #e9eadf;
+}
+.contentSystem {
+  display: grid;
+  grid-template-columns: 1.3fr 0.7fr;
+}
+.contentIndex {
+  min-width: 0;
+  padding: 34px 0 24px clamp(26px, 4.2vw, 64px);
+}
+.contentIndex > .technical {
+  padding-right: 24px;
+}
+.contentIndex ol {
+  margin-top: 25px;
+}
+.contentIndex li {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  gap: 26px;
+  min-width: 0;
+  border-top: 1px solid var(--map-line);
+  padding: 17px 30px 18px 0;
+}
+.contentIndex h3 {
+  font-size: clamp(31px, 4.5vw, 65px);
+  line-height: 1;
+}
+.indexTick {
+  flex-shrink: 0;
+  width: 20px;
+  height: 1px;
+  background: var(--ink);
+  margin-left: auto;
+  align-self: center;
+}
+.publicSite {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 34px clamp(26px, 4.2vw, 64px);
+  border-left: 1px solid var(--map-line);
+  background: var(--acid);
+}
+.siteArrow {
+  font-size: 80px;
+  line-height: 1;
+  margin-top: 12px;
+}
+.publicSite h3 {
+  margin: 20px 0 26px;
+  font-size: clamp(39px, 5.5vw, 80px);
+  line-height: 0.94;
+  letter-spacing: -0.055em;
+}
+.siteStack {
+  font-size: 16px;
+  margin-top: auto;
+}
+.workflowBand {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 24px 45px;
+  padding: 26px clamp(26px, 4.2vw, 64px);
+  background: var(--ink);
+  color: var(--paper);
+}
+.workflowBand > p {
+  color: var(--acid);
+}
+.workflowBand ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 30px;
+  font-size: 17px;
+}
+
+/* Sackcloth: reusable publishing pieces sit on a single custom theme. */
+.sackcloth .board {
+  background: #e2e5d9;
+}
+.sectionComposition {
+  display: grid;
+  grid-template-columns: 0.27fr 1fr;
+  gap: 32px;
+  padding: 38px clamp(26px, 4.2vw, 64px);
+}
+.sectionRail {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding-top: 16px;
+  font-size: 17px;
+  line-height: 1.4;
+}
+.sectionRail::after {
+  content: "";
+  width: 1px;
+  min-height: 130px;
+  flex-grow: 1;
+  margin-top: 23px;
+  background: var(--map-line);
+}
+.editorialSheets {
+  min-width: 0;
+}
+.editorialSheet {
+  position: relative;
+  display: grid;
+  grid-template-columns: 32px 1fr;
+  align-items: baseline;
+  gap: 10px 20px;
+  min-width: 0;
+  padding: 25px 40px 26px 28px;
+  border: 1px solid var(--ink);
+}
+.editorialSheet h3 {
+  font-size: clamp(39px, 5.6vw, 81px);
+  line-height: 1;
+  letter-spacing: -0.05em;
+}
+.editorialSheet p {
+  grid-column: 2;
+  font-size: 15px;
+}
+.productSheet {
+  background: var(--paper);
+  margin-right: 62px;
+}
+.storySheet {
+  margin: -1px 31px 0;
+  background: var(--acid);
+}
+.missionSheet {
+  margin: -1px 0 0 62px;
+  background: var(--ink);
+  color: var(--paper);
+}
+.sheetCorner {
+  position: absolute;
+  top: -1px;
+  right: -1px;
+  width: 17px;
+  height: 17px;
+  background: #e2e5d9;
+  border-left: 1px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+}
+.themeFoundation {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px 24px;
+  padding: 24px clamp(26px, 4.2vw, 64px);
+  border-top: 1px solid var(--map-line);
+  font-size: 16px;
+}
+.themeFoundation strong {
+  font-weight: 500;
+}
+
+/* Optional compact context keeps the same content and reading order. */
+.compact .boardHeader {
+  padding: 24px;
+}
+.compact .boardHeader h2 {
+  font-size: clamp(32px, 3vw, 48px);
+  margin-top: 24px;
+}
+.compact .caption {
+  max-width: 760px;
+}
+
+@media (max-width: 1000px) {
+  .disneyPlate {
+    grid-template-columns: 1fr 1.2fr;
+  }
+  .interfaceTrack,
+  .paymentTrack {
+    padding-inline: 26px;
+  }
+  .delivery {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+  .featureColumns h3 {
+    font-size: 27px;
+  }
+  .sectionComposition {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .sectionRail {
+    flex-direction: row;
+    gap: 5px;
+    padding-top: 0;
+  }
+  .sectionRail::after {
+    display: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .workMap {
+    margin-bottom: 36px;
+  }
+  .illustrationLabel {
+    font-size: 14px;
+    gap: 9px;
+    margin-bottom: 13px;
+  }
+  .boardHeader {
+    padding: 25px 22px 28px;
+  }
+  .boardHeader > .technical {
+    align-items: flex-start;
+    gap: 9px;
+  }
+  .boardHeader .registration {
+    margin-top: 3px;
+  }
+  .boardHeader h2 {
+    font-size: clamp(33px, 8.5vw, 54px);
+    margin-top: 27px;
+  }
+  .caption {
+    font-size: 14px;
+    line-height: 1.6;
+    margin-top: 15px;
+  }
+  .deckersDiagram {
+    padding: 25px 22px 0;
+  }
+  .featureColumns {
+    display: block;
+    margin-top: 20px !important;
+  }
+  .featureColumns li,
+  .featureColumns li + li {
+    display: flex;
+    align-items: baseline;
+    gap: 19px;
+    padding: 18px 0;
+    border-left: 0;
+  }
+  .featureColumns li::after {
+    display: none;
+  }
+  .featureColumns h3 {
+    margin-top: 0;
+    font-size: clamp(23px, 6.5vw, 32px);
+  }
+  .featureColumns h3 br {
+    display: none;
+  }
+  .featureColumns .ordinal {
+    flex-shrink: 0;
+  }
+  .platform {
+    flex-wrap: wrap;
+    gap: 18px;
+    padding: 24px 20px;
+    margin-top: 10px;
+  }
+  .platform strong {
+    font-size: 69px;
+  }
+  .platform p {
+    font-size: 16px;
+  }
+  .platformMark {
+    display: none;
+  }
+  .delivery {
+    padding: 22px 0 25px;
+  }
+  .delivery ol {
+    flex-direction: column;
+    gap: 9px;
+  }
+  .delivery li + li::before {
+    margin-right: 10px;
+  }
+  .pranaSpread {
+    grid-template-columns: 1fr;
+  }
+  .pranaSpread section {
+    padding: 26px 22px 60px;
+  }
+  .pranaSpread h3 {
+    font-size: 39px;
+    margin: 27px 0;
+  }
+  .pranaSpread ul {
+    font-size: 16px;
+  }
+  .pranaFoundation {
+    padding: 24px 22px;
+    gap: 17px;
+  }
+  .pranaFoundation strong {
+    font-size: 18px;
+  }
+  .disneyPlate {
+    grid-template-columns: 1fr;
+  }
+  .interfaceTrack,
+  .paymentTrack {
+    padding: 27px 22px;
+  }
+  .interfaceTrack {
+    border-right: 0;
+    border-bottom: 1px solid var(--map-line);
+  }
+  .interfaceTrack h3 {
+    font-size: 37px;
+    margin-top: 27px;
+  }
+  .interfaceTrack > p:last-child {
+    font-size: 16px;
+  }
+  .componentBars {
+    max-width: none;
+    margin: 25px 0;
+  }
+  .paymentTitle {
+    padding: 25px 0;
+  }
+  .paymentTitle h3 {
+    font-size: 48px;
+  }
+  .exchange {
+    gap: 13px;
+    grid-template-columns: 1fr 48px 1fr;
+    padding: 24px 0;
+  }
+  .exchange > span {
+    font-size: 14px;
+  }
+  .exchange strong {
+    font-size: clamp(18px, 5vw, 25px);
+  }
+  .validation {
+    font-size: 15px;
+    gap: 12px;
+  }
+  .contentSystem {
+    grid-template-columns: 1fr;
+  }
+  .contentIndex {
+    padding: 27px 22px 9px;
+  }
+  .contentIndex li {
+    padding: 17px 0;
+    gap: 17px;
+  }
+  .contentIndex h3 {
+    font-size: clamp(28px, 8vw, 43px);
+  }
+  .indexTick {
+    width: 15px;
+  }
+  .publicSite {
+    position: relative;
+    padding: 26px 22px;
+    border-left: 0;
+    border-top: 1px solid var(--map-line);
+  }
+  .publicSite h3 {
+    font-size: 45px;
+    margin: 25px 45px 20px 0;
+  }
+  .publicSite h3 br {
+    display: none;
+  }
+  .siteArrow {
+    position: absolute;
+    right: 22px;
+    top: 18px;
+    font-size: 49px;
+    margin: 0;
+  }
+  .workflowBand {
+    padding: 25px 22px;
+    gap: 20px;
+  }
+  .workflowBand ul {
+    flex-direction: column;
+    gap: 12px;
+    font-size: 17px;
+  }
+  .sectionComposition {
+    padding: 27px 22px;
+    gap: 22px;
+  }
+  .sectionRail {
+    font-size: 15px;
+    flex-wrap: wrap;
+  }
+  .editorialSheet {
+    grid-template-columns: 24px 1fr;
+    gap: 10px 10px;
+    padding: 20px 19px 22px 16px;
+  }
+  .editorialSheet h3 {
+    font-size: clamp(31px, 8.4vw, 53px);
+  }
+  .editorialSheet p {
+    grid-column: 1 / -1;
+    font-size: 14px;
+    padding-top: 3px;
+  }
+  .productSheet {
+    margin-right: 18px;
+  }
+  .storySheet {
+    margin: -1px 9px 0;
+  }
+  .missionSheet {
+    margin: -1px 0 0 18px;
+  }
+  .themeFoundation {
+    padding: 23px 22px;
+    font-size: 15px;
+  }
+}

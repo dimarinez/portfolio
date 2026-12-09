@@ -1,7 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
 import WorkingProof from "./components/WorkingProof";
+import ProjectGlyph from "./components/ProjectGlyph";
 import { projects, experience } from "./data";
+import { imageManifest } from "./image-manifest";
 
 export default function Home() {
   return (
@@ -82,17 +84,11 @@ export default function Home() {
             className="feature-image"
             aria-label="Explore Inkfire: from roster to ready"
           >
-            <Image
-              src="/images/inkfire.webp"
-              alt="Inkfire’s garment personalization workspace, showing editable jersey artwork beside roster and production controls"
-              width={1800}
-              height={1125}
-              sizes="(max-width: 700px) 100vw, 92vw"
-            />
+            <ProjectGlyph kind="inkfire" />
           </Link>
           <div className="project-footnote">
             <span>React / TypeScript / Django / PostgreSQL</span>
-            <span>Actual product · Local test data</span>
+            <span>Illustration of the workflow</span>
           </div>
         </article>
         <div className="project-pair">
@@ -102,23 +98,7 @@ export default function Home() {
               href="/work/pga"
               aria-label="Explore PGA TOUR Superstore: three systems, one appointment"
             >
-              <span className="visual-label">
-                A lesson.
-                <br />A time.
-                <br />A place.
-              </span>
-              <div className="booking-window">
-                <Image
-                  src="/images/pga-review.webp"
-                  alt="PGA TOUR Superstore appointment review with service, store, date, time, and instructor together"
-                  width={1000}
-                  height={1457}
-                  sizes="(max-width: 700px) 90vw, 50vw"
-                />
-              </div>
-              <span className="visual-footer">
-                Storefront / React / Scheduling
-              </span>
+              <ProjectGlyph kind="booking" />
             </Link>
             <div className="project-caption">
               <div>
@@ -145,9 +125,10 @@ export default function Home() {
               aria-label="Explore Groove Motive Records: a catalogue you can enter"
             >
               <Image
-                src="/images/groove.webp"
+                src={imageManifest["/projects/groove-motive/hero-2026.jpg"].src}
                 alt="Groove Motive Records’ immersive listening gallery and music-led visual identity"
                 fill
+                quality={95}
                 sizes="(max-width: 700px) 90vw, 42vw"
               />
               <span className="groove-sticker">
@@ -198,16 +179,7 @@ export default function Home() {
             className="system-art"
             aria-label="Explore the ASICS form system"
           >
-            <span className="system-tag">
-              Contact / Warranty / Regional content
-            </span>
-            <Image
-              src="/images/asics.webp"
-              alt="ASICS contact form with shared field and validation patterns"
-              width={1800}
-              height={841}
-              sizes="(max-width: 700px) 90vw, 55vw"
-            />
+            <ProjectGlyph kind="forms" />
           </Link>
         </article>
         <details className="work-archive">

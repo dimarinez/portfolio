@@ -1,0 +1,222 @@
+.overline {
+  font-size: 11px;
+  line-height: 1.5;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.inkfire {
+  background: #e3e6db;
+  padding: clamp(24px, 4vw, 58px);
+  color: var(--ink);
+}
+.masthead {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid #bac0b0;
+}
+.masthead > :last-child {
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+.assembly {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr 1fr;
+  align-items: center;
+  gap: 40px;
+  padding: 40px 0 10px;
+}
+.data {
+  display: flex;
+  flex-direction: column;
+}
+.data strong {
+  font-size: clamp(20px, 2.6vw, 39px);
+  font-weight: 500;
+  margin-top: 24px;
+  letter-spacing: -0.025em;
+}
+.number {
+  font-size: clamp(100px, 13vw, 200px);
+  line-height: 1;
+  letter-spacing: -0.07em;
+}
+.size {
+  margin-top: 24px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.jersey {
+  display: block;
+  width: 100%;
+  max-height: 410px;
+}
+.outputs {
+  max-width: 260px;
+  justify-self: end;
+  width: 100%;
+}
+.outputs > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 16px;
+  padding: 14px 0;
+  border-bottom: 1px solid #a8af9d;
+  font-size: 38px;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+.outputs > div > :last-child {
+  font-size: 25px;
+  color: #b83118;
+}
+.outputs p {
+  margin-top: 24px;
+  font-size: 17px;
+  line-height: 1.4;
+}
+.booking {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 100%;
+  height: 100%;
+  padding: clamp(24px, 2.5vw, 36px);
+  background: var(--acid);
+  color: var(--ink);
+}
+.booking ol {
+  margin: 24px 0;
+  padding: 0;
+  list-style: none;
+}
+.booking li {
+  display: grid;
+  grid-template-columns: 34px 1fr 25px;
+  align-items: center;
+  gap: 20px;
+  border-top: 1px solid #a8bb5d;
+  padding: 18px 0;
+  font-size: clamp(19px, 2.2vw, 31px);
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+}
+.booking li > :first-child {
+  font: 12px var(--font-mono);
+}
+.booking li > :last-child {
+  text-align: right;
+}
+.booking li:last-child {
+  border-bottom: 1px solid #a8bb5d;
+}
+.foot {
+  font-size: 12px;
+}
+.forms {
+  width: 100%;
+  padding: clamp(24px, 3vw, 48px);
+  background: #dfe4d7;
+}
+.variants {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+  margin-top: 40px;
+}
+.variants span {
+  padding: 0 0 20px;
+  border-bottom: 1px solid var(--ink);
+  font-size: clamp(22px, 2.5vw, 37px);
+  letter-spacing: -0.03em;
+}
+.connector {
+  height: 45px;
+  width: 50%;
+  margin: auto;
+  border-inline: 1px solid #8c947f;
+  border-bottom: 1px solid #8c947f;
+  position: relative;
+}
+.connector::after {
+  content: "";
+  position: absolute;
+  width: 1px;
+  height: 25px;
+  background: #8c947f;
+  top: 100%;
+  left: 50%;
+}
+.shared {
+  display: grid;
+  grid-template-columns: 25px 1fr 20px;
+  align-items: center;
+  gap: 16px;
+  padding: 21px 0;
+  border-bottom: 1px solid #aeb6a3;
+  font-size: clamp(20px, 2.2vw, 32px);
+  letter-spacing: -0.025em;
+}
+.shared:first-of-type {
+  margin-top: 25px;
+}
+.connector + .shared {
+  margin-top: 25px;
+}
+.shared > :first-child {
+  font: 11px var(--font-mono);
+}
+.forms .foot {
+  display: block;
+  margin-top: 32px;
+}
+@media (max-width: 760px) {
+  .masthead > :last-child {
+    display: none;
+  }
+  .assembly {
+    grid-template-columns: 1fr 1.15fr;
+    gap: 20px;
+    padding-top: 28px;
+  }
+  .data strong {
+    font-size: 22px;
+  }
+  .number {
+    font-size: 100px;
+  }
+  .size {
+    max-width: 120px;
+    margin-top: 18px;
+    font-size: 11px;
+  }
+  .outputs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    grid-column: 1/-1;
+    max-width: none;
+    width: 100%;
+    margin-top: 12px;
+  }
+  .outputs > .overline {
+    grid-column: 1/-1;
+  }
+  .outputs > div {
+    margin: 0;
+    font-size: 30px;
+  }
+  .outputs p {
+    display: none;
+  }
+  .booking li {
+    font-size: 25px;
+    padding: 23px 0;
+    gap: 12px;
+  }
+  .variants {
+    gap: 20px;
+  }
+}

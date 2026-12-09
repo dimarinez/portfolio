@@ -6,6 +6,10 @@ import { caseStudies } from "../../case-studies";
 import { imageManifest } from "../../image-manifest";
 import WorkingProof from "../../components/WorkingProof";
 import ImageInspector from "../../components/ImageInspector";
+import SourceArchive from "../../components/SourceArchive";
+import BookingStudy from "../../components/BookingStudy";
+import FormStudy from "../../components/FormStudy";
+import WorkMap from "../../components/WorkMap";
 import { projectPresentation } from "../../project-presentation";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -89,7 +93,15 @@ export default async function ProjectPage({ params }: Props) {
   const gallery =
     presentation?.gallery ||
     project.galleryImages.filter((src) => src !== heroImage);
-  const paired = presentation?.layout === "paired";
+  const sourceScreens = [
+    ...new Set([
+      heroImage,
+      ...gallery,
+      ...(slug === "pga"
+        ? ["/projects/pga-2.png", "/projects/pga-3.png", "/projects/pga-5.png"]
+        : []),
+    ]),
+  ];
   const next = projects.find(
     (p) => p.id === (presentation?.next || "inkfire"),
   )!;
@@ -125,12 +137,46 @@ export default async function ProjectPage({ params }: Props) {
               : ""}
           </p>
         </header>
-        <ProjectFigure
-          src={heroImage}
-          caption={captionFor(heroImage)}
-          feature
-          priority
-        />
+        {slug === "inkfire" ? (
+          <section
+            className="proof-section case-proof-opening"
+            aria-labelledby="proof-title"
+          >
+            <div className="proof-section-inner">
+              <div className="proof-intro">
+                <p className="eyebrow">An interactive illustration</p>
+                <h2 id="proof-title">
+                  One change.
+                  <br />
+                  Both views.
+                </h2>
+                <p>
+                  Change the name or number. Switch to Pattern to expose the
+                  placement guides. The same details drive both views.
+                </p>
+                <p>
+                  I built this reconstruction for the portfolio to explain the
+                  relationship between artwork and production data. Original
+                  project screens are available below.
+                </p>
+              </div>
+              <WorkingProof expanded />
+            </div>
+          </section>
+        ) : slug === "pga" ? (
+          <BookingStudy />
+        ) : slug === "asics" ? (
+          <FormStudy />
+        ) : slug === "groove-motive" ? (
+          <ProjectFigure
+            src={heroImage}
+            caption={captionFor(heroImage)}
+            feature
+            priority
+          />
+        ) : (
+          <WorkMap slug={slug} />
+        )}
         <dl className="case-meta case-facts">
           <div>
             <dt>Project</dt>
@@ -175,102 +221,6 @@ export default async function ProjectPage({ params }: Props) {
             </div>
           </section>
         )}
-        {slug === "inkfire" && (
-          <section className="proof-section" aria-labelledby="proof-title">
-            <div className="proof-section-inner">
-              <div className="proof-intro">
-                <p className="eyebrow">A working illustration</p>
-                <h2 id="proof-title">
-                  The design changes.
-                  <br />
-                  The connection stays.
-                </h2>
-                <p>
-                  Change the name or number. Switch to Pattern to expose the
-                  placement guides. The same details drive both views.
-                </p>
-                <p>
-                  I built this small reconstruction for the portfolio to make
-                  that relationship tangible. The product screenshots above and
-                  below show the actual Inkfire workspace.
-                </p>
-              </div>
-              <WorkingProof expanded />
-            </div>
-          </section>
-        )}
-        {slug === "pga" && (
-          <div className="flow-strip" aria-label="Booking sequence">
-            {[
-              { src: "/projects/pga-2.png", name: "Choose a service" },
-              { src: "/projects/pga-3.png", name: "Find a date" },
-              { src: "/projects/pga-5.png", name: "Appointment confirmed" },
-            ].map((step) => (
-              <div key={step.src} className="flow-step">
-                <h3>{step.name}</h3>
-                <ImageInspector
-                  originalSrc={step.src}
-                  caption={captionFor(step.src)}
-                  src={
-                    step.src.endsWith("pga-5.png")
-                      ? "/images/pga-confirm.webp"
-                      : imageManifest[step.src].src
-                  }
-                  alt={captionFor(step.src)}
-                  width={
-                    step.src.endsWith("pga-5.png")
-                      ? 1000
-                      : imageManifest[step.src].width
-                  }
-                  height={
-                    step.src.endsWith("pga-5.png")
-                      ? 876
-                      : imageManifest[step.src].height
-                  }
-                  className={
-                    step.src.endsWith("pga-5.png")
-                      ? "confirmation-crop"
-                      : undefined
-                  }
-                  sizes="(max-width: 760px) 90vw, 30vw"
-                />
-              </div>
-            ))}
-          </div>
-        )}
-        {slug === "asics" && (
-          <div
-            className="case-system-diagram"
-            aria-label="Form system responsibilities"
-          >
-            <div>
-              <h3>Content</h3>
-              <p>Regional copy and content, managed in Contentstack.</p>
-            </div>
-            <div>
-              <h3>Interface</h3>
-              <p>
-                Reusable form components built with Next.js and Material UI.
-              </p>
-            </div>
-            <div>
-              <h3>Behavior</h3>
-              <p>
-                Shared validation and interaction patterns across the forms.
-              </p>
-            </div>
-          </div>
-        )}
-        <div className={`case-gallery ${paired ? "case-gallery-two" : ""}`}>
-          {gallery.map((src) => (
-            <ProjectFigure
-              src={src}
-              key={src}
-              caption={captionFor(src)}
-              paired={paired}
-            />
-          ))}
-        </div>
         <section
           className="case-story case-result"
           aria-labelledby="outcome-title"
@@ -293,6 +243,15 @@ export default async function ProjectPage({ params }: Props) {
             )}
           </div>
         </section>
+        <SourceArchive
+          screens={sourceScreens.map((src) => ({
+            original: src,
+            src: imageManifest[src].src,
+            width: imageManifest[src].width,
+            height: imageManifest[src].height,
+            caption: captionFor(src),
+          }))}
+        />
         <nav className="case-next" aria-label="Next project">
           <div>
             <p className="eyebrow">Keep looking · {next.name}</p>

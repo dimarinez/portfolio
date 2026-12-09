@@ -1,8 +1,7 @@
-/** Deliberate image sequences and handoffs, independent of editorial length. */
+/** Supporting source screens, the Groove hero, and next-project handoffs. */
 export interface ProjectPresentation {
   hero: string;
   gallery: string[];
-  layout: "full" | "paired";
   outcome: string;
   next: string;
 }
@@ -15,47 +14,41 @@ export const projectPresentation: Record<string, ProjectPresentation> = {
       "/projects/inkfire/paired-garment-workflow.png",
       "/projects/inkfire/order-management.png",
     ],
-    layout: "full",
     outcome: "A workspace from design to production.",
     next: "pga",
   },
   pga: {
     hero: "/projects/pga-4.png",
     gallery: ["/projects/pga.png"],
-    layout: "full",
     outcome: "One place to book the next lesson.",
     next: "groove-motive",
   },
   "groove-motive": {
-    hero: "/projects/groove-motive/hero.jpg",
+    hero: "/projects/groove-motive/hero-2026.jpg",
     gallery: [
-      "/projects/groove-motive/gallery-controls.jpg",
-      "/projects/groove-motive/releases.jpg",
-      "/projects/groove-motive/events.jpg",
-      "/projects/groove-motive/videos.jpg",
+      "/projects/groove-motive/gallery-controls-2026.jpg",
+      "/projects/groove-motive/releases-2026.jpg",
+      "/projects/groove-motive/events-2026.jpg",
+      "/projects/groove-motive/videos-2026.jpg",
     ],
-    layout: "paired",
     outcome: "A home for the label’s whole world.",
     next: "asics",
   },
   asics: {
     hero: "/projects/asics-2.png",
     gallery: ["/projects/asics-1.png", "/projects/asics.png"],
-    layout: "paired",
     outcome: "A shared foundation for regional work.",
     next: "ugg",
   },
   ugg: {
     hero: "/projects/ugg.png",
     gallery: ["/projects/ugg-1.png"],
-    layout: "full",
     outcome: "Shared features across a family of brands.",
     next: "prana",
   },
   prana: {
     hero: "/projects/prana-2.png",
     gallery: ["/projects/prana.png", "/projects/prana-3.png"],
-    layout: "paired",
     outcome: "A platform the brand could keep building on.",
     next: "disney",
   },
@@ -66,7 +59,6 @@ export const projectPresentation: Record<string, ProjectPresentation> = {
       "/projects/disney-4.png",
       "/projects/disney-2.png",
     ],
-    layout: "paired",
     outcome: "A connected storefront and payment experience.",
     next: "there-is-a-light",
   },
@@ -78,14 +70,12 @@ export const projectPresentation: Record<string, ProjectPresentation> = {
       "/projects/there-is-a-light/impact-feature.jpg",
       "/projects/there-is-a-light/mission.jpg",
     ],
-    layout: "paired",
     outcome: "A mission with the tools to support it.",
     next: "sackcloth",
   },
   sackcloth: {
     hero: "/projects/sackcloth.png",
     gallery: ["/projects/sackcloth-3.png", "/projects/sackcloth-2.png"],
-    layout: "paired",
     outcome: "Room for the product and its purpose.",
     next: "inkfire",
   },

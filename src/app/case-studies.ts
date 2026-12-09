@@ -103,6 +103,16 @@ export const caseStudies: Record<string, CaseStudy> = {
     result:
       "The label’s catalogue became a responsive visual world, with a listening room at its center and a connected home for its wider activity. I designed and built the core experience through Chize LLC.",
     captions: {
+      "/projects/groove-motive/hero-2026.jpg":
+        "Current live capture, December 2026: the Listening Room opening turns release artwork into an explorable gallery.",
+      "/projects/groove-motive/gallery-controls-2026.jpg":
+        "Current live capture, December 2026: the gallery entry explains how to move, look, listen, and collect before entering the room.",
+      "/projects/groove-motive/releases-2026.jpg":
+        "Current live capture, December 2026: the release catalogue pairs cover artwork with artist details and direct listening and purchase links.",
+      "/projects/groove-motive/events-2026.jpg":
+        "Current live capture, December 2026: event listings bring dates, venues, descriptions, and event artwork into a shared editorial layout.",
+      "/projects/groove-motive/videos-2026.jpg":
+        "Current live capture, December 2026: the video page presents a Dateless performance at Tiki’s alongside its event title.",
       "/projects/groove-motive/hero.jpg":
         "The listening room turns release artwork into an explorable gallery.",
       "/projects/groove-motive/gallery-controls.jpg":
