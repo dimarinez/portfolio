@@ -120,7 +120,7 @@ export const projects: Project[] = [
       '/projects/prana-3.png',
     ],
     contributions: [
-      'Helped migrate Magento to Salesforce Commerce Cloud',
+      'Contributed to the Salesforce commerce migration',
       'Built shopping tools, fit guides, and editorial experiences',
       'Created AEM workflows and supported Optimizely testing',
     ],

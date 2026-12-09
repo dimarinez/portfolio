@@ -1,71 +1,85 @@
-import type { Metadata } from 'next';
-import './globals.css';
-import './fonts.css';
-import AnimationRoot from './components/AnimationRoot';
-
+import type { Metadata } from "next";
+import "./globals.css";
+import "./fonts.css";
+import SiteHeader from "./components/SiteHeader";
+import SiteFooter from "./components/SiteFooter";
 export const metadata: Metadata = {
-  metadataBase: new URL('https://www.dillonmarinez.com'),
-  title: 'Dillon Marinez — Senior Software Engineer & Creative Technologist',
-  description:
-    'Selected work by Dillon Marinez, a senior software engineer and technical lead building commerce platforms, digital products, and internal tools.',
-  alternates: {
-    canonical: '/',
+  metadataBase: new URL("https://www.dillonmarinez.com"),
+  title: {
+    default: "Dillon Marinez — The work. And the workings.",
+    template: "%s — Dillon Marinez",
   },
+  description:
+    "I build the interfaces people use and the systems that make them work. Selected work in commerce, integrations, and design systems by senior full-stack engineer Dillon Marinez.",
+  alternates: { canonical: "/" },
   openGraph: {
-    type: 'website',
-    url: '/',
-    siteName: 'Dillon Marinez',
-    title: 'Dillon Marinez — Senior Software Engineer & Creative Technologist',
+    type: "website",
+    url: "/",
+    siteName: "Dillon Marinez",
+    title: "Dillon Marinez — The work. And the workings.",
     description:
-      'Commerce platforms, digital products, and systems built for real-world complexity.',
+      "Senior full-stack engineer. Interfaces, integrations, and the decisions behind them.",
     images: [
       {
-        url: '/og.png',
-        width: 1729,
-        height: 910,
-        alt: 'Dillon Marinez — Senior Software Engineer and Creative Technologist',
+        url: "/brand/social.png",
+        width: 1200,
+        height: 630,
+        alt: "Dillon Marinez. The work. And the workings.",
       },
     ],
   },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Dillon Marinez — Senior Software Engineer & Creative Technologist',
-    description:
-      'Commerce platforms, digital products, and systems built for real-world complexity.',
-    images: ['/og.png'],
+  twitter: { card: "summary_large_image", images: ["/brand/social.png"] },
+  icons: {
+    icon: [
+      { url: "/brand/favicon.svg", type: "image/svg+xml" },
+      { url: "/favicon.ico", sizes: "any" },
+    ],
+    apple: "/apple-touch-icon.png",
   },
-  robots: {
-    index: true,
-    follow: true,
-  },
+  robots: { index: true, follow: true },
 };
-
-const personSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'Person',
-  name: 'Dillon Marinez',
-  url: 'https://www.dillonmarinez.com',
-  jobTitle: 'Senior Software Engineer and Principal Consultant',
-  worksFor: {
-    '@type': 'Organization',
-    name: 'Evara Group LLC',
-    foundingDate: '2025',
-  },
+const person = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Dillon Marinez",
+  url: "https://www.dillonmarinez.com",
+  jobTitle: "Senior Full Stack Engineer",
   sameAs: [
-    'https://github.com/dimarinez/',
-    'https://www.linkedin.com/in/dillon-marinez-9810b6114/',
+    "https://github.com/dimarinez/",
+    "https://www.linkedin.com/in/dillon-marinez-9810b6114/",
   ],
 };
-
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
   return (
     <html lang="en">
+      <head>
+        <link
+          rel="preload"
+          href="/fonts/PPNeueMontreal-Book.woff2"
+          as="font"
+          type="font/woff2"
+          crossOrigin="anonymous"
+        />
+        <link
+          rel="preload"
+          href="/fonts/PPNeueMontreal-Medium.woff2"
+          as="font"
+          type="font/woff2"
+          crossOrigin="anonymous"
+        />
+      </head>
       <body suppressHydrationWarning>
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(person) }}
         />
-        <AnimationRoot childrenProp={children} />
+        <SiteHeader />
+        {children}
+        <SiteFooter />
       </body>
     </html>
   );

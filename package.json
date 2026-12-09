@@ -6,7 +6,10 @@
     "dev": "next dev --turbopack",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "eslint src",
+    "typecheck": "tsc --noEmit",
+    "format": "prettier --write src/app/page.tsx src/app/layout.tsx src/app/globals.css src/app/fonts.css src/app/case-studies.ts src/app/image-manifest.ts src/app/project-presentation.ts src/app/not-found.tsx src/app/robots.ts src/app/sitemap.ts src/app/work src/app/components/SiteHeader.tsx src/app/components/SiteFooter.tsx src/app/components/WorkingProof.tsx src/app/components/WorkingProof.module.css src/app/components/ImageInspector.tsx src/app/components/ImageInspector.module.css",
+    "check:site": "node scripts/check-site.mjs"
   },
   "dependencies": {
     "@react-three/drei": "^10.0.7",
@@ -35,6 +38,7 @@
     "@types/three": "^0.176.0",
     "eslint": "^9",
     "eslint-config-next": "15.5.24",
+    "prettier": "^3.10.2",
     "tailwindcss": "^4",
     "typescript": "^5"
   }

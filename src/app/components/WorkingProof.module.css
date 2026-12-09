@@ -1,0 +1,323 @@
+.proof {
+  --proof-ink: var(--ink, #20211e);
+  --proof-paper: var(--paper, #f1f2ec);
+  --proof-lime: var(--acid, #d9f275);
+  --proof-orange: var(--orange, #fa4b2b);
+  color: var(--proof-ink);
+  background: var(--proof-paper);
+  border: 1px solid var(--proof-ink);
+  width: 100%;
+  min-width: 0;
+  font-family: inherit;
+}
+
+.topline {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 62px;
+  gap: 16px;
+  padding: 8px 16px 8px 21px;
+  border-bottom: 1px solid var(--proof-ink);
+}
+
+.studyLabel {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  letter-spacing: -0.01em;
+}
+
+.registration {
+  width: 13px;
+  height: 13px;
+  position: relative;
+  display: inline-block;
+}
+
+.registration::before,
+.registration::after {
+  content: "";
+  position: absolute;
+  background: currentColor;
+  inset: 6px 0;
+}
+
+.registration::after {
+  inset: 0 6px;
+}
+
+.viewSwitch {
+  display: flex;
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+.viewSwitch button {
+  appearance: none;
+  color: var(--proof-ink);
+  font: inherit;
+  font-size: 13px;
+  border: 1px solid transparent;
+  border-radius: 0;
+  background: transparent;
+  min-height: 44px;
+  padding: 0 13px;
+  cursor: pointer;
+  transition:
+    background 160ms ease,
+    color 160ms ease;
+}
+
+.viewSwitch button[aria-pressed="true"] {
+  background: var(--proof-ink);
+  color: var(--proof-paper);
+}
+
+.viewSwitch button:hover {
+  border-color: var(--proof-ink);
+}
+
+.stage {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background-color: var(--proof-lime);
+  background-image:
+    linear-gradient(#20211e0c 1px, transparent 1px),
+    linear-gradient(90deg, #20211e0c 1px, transparent 1px);
+  background-size: 36px 36px;
+  transition: background-color 300ms ease;
+}
+
+.stageNote {
+  display: flex;
+  position: absolute;
+  z-index: 1;
+  top: 22px;
+  left: 23px;
+  right: 23px;
+  align-items: flex-start;
+  justify-content: space-between;
+  font-family: monospace;
+  font-size: 11px;
+  line-height: 1.35;
+  letter-spacing: 0.06em;
+  pointer-events: none;
+}
+
+.stageNote span:first-child {
+  font-family: inherit;
+  font-weight: bold;
+  font-size: 13px;
+  letter-spacing: -0.01em;
+}
+
+.artwork {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 490px;
+  min-height: 340px;
+}
+
+.garment {
+  transform: rotate(-8deg) translate(-6px, 4px);
+  transform-origin: 50% 50%;
+  transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.guides,
+.guideLabels {
+  opacity: 0;
+  transition: opacity 300ms ease;
+}
+.pattern {
+  background-color: #e3e6dd;
+}
+.pattern .garment {
+  transform: rotate(0) translate(0, 0);
+}
+.pattern .guides,
+.pattern .guideLabels {
+  opacity: 1;
+}
+
+.stageCaption {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 0 23px 20px;
+  font-size: 14px;
+  min-height: 35px;
+}
+
+.materialCode {
+  font-family: monospace;
+  font-size: 11px;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 94px 120px;
+  border-top: 1px solid var(--proof-ink);
+  padding: 16px 20px;
+  gap: 16px;
+  align-items: end;
+}
+
+.field {
+  min-width: 0;
+}
+.field label {
+  display: block;
+  font-size: 13px;
+  line-height: 1.2;
+  margin-bottom: 6px;
+}
+.field input {
+  display: block;
+  appearance: none;
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  border-bottom: 1px solid #20211e70;
+  background: transparent;
+  color: var(--proof-ink);
+  border-radius: 0;
+  padding: 6px 0;
+  height: 44px;
+  font: inherit;
+  font-size: 20px;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.save {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  appearance: none;
+  border: 1px solid var(--proof-ink);
+  border-radius: 0;
+  background: var(--proof-ink);
+  color: var(--proof-paper);
+  cursor: pointer;
+  font: inherit;
+  font-size: 14px;
+  min-height: 44px;
+  padding: 0 14px;
+  transition:
+    color 180ms ease,
+    background 180ms ease;
+}
+
+.save:hover {
+  background: var(--proof-orange);
+  color: var(--proof-ink);
+}
+.save span {
+  font-size: 21px;
+  line-height: 1;
+}
+
+.bottomline {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  column-gap: 16px;
+  row-gap: 6px;
+  padding: 0 20px 16px;
+  color: #4a4c44;
+  font-size: 12px;
+  line-height: 1.4;
+}
+.bottomline p {
+  margin: 0;
+}
+.status {
+  max-width: 270px;
+}
+.proof :is(button, input):focus-visible {
+  outline: 2px solid var(--proof-orange);
+  outline-offset: 4px;
+}
+.expanded .artwork {
+  max-height: 610px;
+}
+
+@media (max-width: 600px) {
+  .topline {
+    padding: 6px 10px 6px 14px;
+    gap: 8px;
+    min-height: 58px;
+  }
+  .studyLabel {
+    gap: 7px;
+    font-size: 12px;
+  }
+  .viewSwitch button {
+    padding: 0 10px;
+    font-size: 13px;
+  }
+  .stageNote {
+    top: 18px;
+    left: 17px;
+    right: 17px;
+    font-size: 10px;
+  }
+  .artwork {
+    width: calc(100% + 90px);
+    max-width: none;
+    margin-left: -45px;
+    min-height: 320px;
+    max-height: 360px;
+  }
+  .garment {
+    transform: rotate(-8deg) translate(-6px, 4px) scale(1.06);
+  }
+  .pattern .garment {
+    transform: rotate(0) translate(0, 0);
+  }
+  .stageCaption {
+    padding: 0 16px 16px;
+    font-size: 13px;
+    gap: 10px;
+  }
+  .materialCode {
+    font-size: 10px;
+  }
+  .controls {
+    grid-template-columns: minmax(0, 1fr) 58px 98px;
+    padding: 14px 14px 12px;
+    gap: 12px;
+  }
+  .field input {
+    font-size: 18px;
+  }
+  .save {
+    padding: 0 10px;
+    font-size: 13px;
+    gap: 4px;
+  }
+  .bottomline {
+    padding: 0 14px 14px;
+  }
+  .status {
+    max-width: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .proof *,
+  .proof *::before,
+  .proof *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}

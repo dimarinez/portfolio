@@ -1,0 +1,248 @@
+.trigger {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  background: transparent;
+  color: var(--paper);
+  cursor: zoom-in;
+  text-align: left;
+}
+.trigger > img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.affordance {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  min-height: 44px;
+  padding: 8px 15px;
+  border: 1px solid rgb(241 242 236 / 30%);
+  background: var(--ink);
+  font-size: 13px;
+  transition:
+    background var(--duration) var(--ease),
+    color var(--duration) var(--ease);
+}
+.affordance > span {
+  font-size: 19px;
+}
+.trigger:hover .affordance,
+.trigger:focus-visible .affordance {
+  background: var(--acid);
+  color: var(--ink);
+}
+.trigger:focus-visible {
+  outline: 3px solid var(--acid);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px var(--ink);
+}
+.dialog {
+  position: fixed;
+  inset: 0;
+  width: calc(100% - 32px);
+  max-width: 1680px;
+  height: calc(100vh - 32px);
+  height: calc(100dvh - 32px);
+  max-height: none;
+  margin: auto;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid #53564a;
+  background: var(--ink);
+  color: var(--paper);
+}
+.dialog::backdrop {
+  background: rgb(12 13 10 / 82%);
+}
+.panel {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  height: 100%;
+}
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 20px;
+  border-bottom: 1px solid #53564a;
+}
+.toolbar h2 {
+  font-size: clamp(20px, 2vw, 28px);
+  letter-spacing: -0.035em;
+}
+.actions,
+.scale {
+  display: flex;
+  align-items: center;
+}
+.actions {
+  gap: 16px;
+}
+.scale {
+  border: 1px solid #74786b;
+}
+.dialog button {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 9px 16px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-size: 13px;
+}
+.dialog button:hover {
+  background: #383b31;
+}
+.dialog button[aria-pressed="true"] {
+  background: var(--acid);
+  color: var(--ink);
+}
+.dialog .close {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  border: 1px solid #74786b;
+}
+.close > span {
+  font-size: 23px;
+  line-height: 1;
+}
+.dialog :focus-visible {
+  outline: 2px solid var(--acid);
+  outline-offset: 4px;
+}
+.viewport {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: 0;
+  padding: 20px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  background-color: #151612;
+  background-image:
+    linear-gradient(#ffffff05 1px, transparent 1px),
+    linear-gradient(90deg, #ffffff05 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+.viewport:focus-visible {
+  outline-offset: -4px;
+}
+.dialog .original {
+  display: block;
+  flex: none;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  aspect-ratio: auto;
+  object-fit: contain;
+  object-position: center;
+  opacity: 0;
+}
+.dialog .loaded {
+  opacity: 1;
+}
+.zoomed {
+  display: block;
+}
+.dialog .zoomed .original {
+  width: auto;
+  height: auto;
+  max-width: none;
+  max-height: none;
+  margin: auto;
+}
+.status {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(80%, 440px);
+  transform: translate(-50%, -50%);
+  color: var(--paper);
+  text-align: center;
+}
+.dialog .status a {
+  color: var(--acid);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.caption {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 24px;
+  max-height: 25vh;
+  padding: 14px 20px;
+  overflow: auto;
+  border-top: 1px solid #53564a;
+  font-size: 13px;
+}
+.caption p {
+  max-width: 100ch;
+}
+.caption > span {
+  flex-shrink: 0;
+  color: var(--acid);
+  font-family: var(--font-mono);
+  font-size: 10px;
+}
+@media (max-width: 760px) {
+  .dialog {
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    border: 0;
+  }
+  .toolbar {
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: max(12px, env(safe-area-inset-top)) 16px 12px;
+  }
+  .toolbar h2 {
+    width: 100%;
+  }
+  .actions {
+    justify-content: space-between;
+    width: 100%;
+    gap: 10px;
+  }
+  .dialog button {
+    padding-inline: 12px;
+  }
+  .dialog .close {
+    gap: 10px;
+  }
+  .viewport {
+    padding: 12px;
+  }
+  .caption {
+    display: block;
+    padding: 14px 16px max(14px, env(safe-area-inset-bottom));
+  }
+  .caption > span {
+    display: block;
+    margin-top: 8px;
+  }
+  .affordance {
+    right: 10px;
+    bottom: 10px;
+    gap: 16px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .affordance {
+    transition: none;
+  }
+}
