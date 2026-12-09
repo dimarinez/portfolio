@@ -1,0 +1,136 @@
+/* Progressive enhancement for real, same-origin page navigation. */
+@view-transition {
+  navigation: auto;
+}
+
+:root {
+  --page-travel: 460ms;
+  --page-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html[data-page-transition] {
+  scroll-behavior: auto;
+}
+
+::view-transition {
+  pointer-events: none;
+}
+
+::view-transition-group(*) {
+  animation-duration: var(--page-travel);
+  animation-timing-function: var(--page-ease);
+}
+
+::view-transition-old(root) {
+  animation: 100ms ease-out both page-out;
+}
+
+::view-transition-new(root) {
+  animation: 400ms var(--page-ease) 60ms both page-in;
+}
+
+::view-transition-old(project-title),
+::view-transition-old(project-artwork) {
+  animation: 200ms ease-out both page-out;
+}
+
+::view-transition-new(project-title),
+::view-transition-new(project-artwork) {
+  animation: var(--page-travel) ease-out both page-appear;
+}
+
+::view-transition-image-pair(project-artwork) {
+  isolation: isolate;
+  overflow: clip;
+}
+
+::view-transition-old(project-artwork),
+::view-transition-new(project-artwork) {
+  height: 100%;
+  object-fit: cover;
+  object-position: top left;
+}
+
+/* The header keeps its own snapshot, independent of the page's entrance. */
+::view-transition-old(site-header) {
+  animation: none;
+}
+::view-transition-new(site-header) {
+  animation: 160ms ease-out both page-appear;
+}
+
+.transition-registration {
+  display: none;
+}
+html[data-page-transition="entering"] .transition-registration {
+  display: block;
+  position: fixed;
+  inset: 16px;
+  z-index: 100;
+  pointer-events: none;
+  view-transition-name: registration-frame;
+  background:
+    linear-gradient(var(--orange), var(--orange)) left top / 22px 1px,
+    linear-gradient(var(--orange), var(--orange)) left top / 1px 22px,
+    linear-gradient(var(--orange), var(--orange)) right top / 22px 1px,
+    linear-gradient(var(--orange), var(--orange)) right top / 1px 22px,
+    linear-gradient(var(--orange), var(--orange)) left bottom / 22px 1px,
+    linear-gradient(var(--orange), var(--orange)) left bottom / 1px 22px,
+    linear-gradient(var(--orange), var(--orange)) right bottom / 22px 1px,
+    linear-gradient(var(--orange), var(--orange)) right bottom / 1px 22px;
+  background-repeat: no-repeat;
+}
+::view-transition-new(registration-frame) {
+  animation: var(--page-travel) ease-out both register-page;
+}
+
+@keyframes page-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes page-appear {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes register-page {
+  0% {
+    opacity: 0;
+    transform: scale(0.99);
+  }
+  25% {
+    opacity: 0.85;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+  .transition-registration {
+    display: none !important;
+  }
+}

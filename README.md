@@ -24,7 +24,9 @@ npm run build
 npm run start
 ```
 
-This visual-storytelling revision has not been deployed. The preceding portfolio release is live; production deployment uses the existing GitHub/Vercel connection.
+Production deployment uses the existing GitHub/Vercel connection on `main`.
+
+Page navigation uses progressive native view transitions: selected project artwork and titles move between the overview and case study, with a brief registration-corner reveal. Motion lasts at most 460 ms and is disabled for reduced motion. Real document links preserve browser history, native hash navigation, and operation without JavaScript. Browsers without cross-document view transitions navigate normally. See [transition notes](docs/page-transitions.md) for implementation and verification details.
 
 ## Update the portfolio
 

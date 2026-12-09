@@ -1,5 +1,5 @@
 import Image from "next/image";
-import Link from "next/link";
+import Link from "./components/PageLink";
 import WorkingProof from "./components/WorkingProof";
 import ProjectGlyph from "./components/ProjectGlyph";
 import { projects, experience } from "./data";
@@ -43,7 +43,7 @@ export default function Home() {
             Based in California. Built for the real world.
           </span>
         </div>
-        <div className="hero-proof">
+        <div className="hero-proof" data-project-artwork="inkfire">
           <WorkingProof />
         </div>
       </section>
@@ -60,7 +60,7 @@ export default function Home() {
           <div className="feature-heading">
             <div>
               <p className="eyebrow">Inkfire · REN Athletics</p>
-              <h3>
+              <h3 data-project-title="inkfire">
                 <Link href="/work/inkfire">
                   From roster
                   <br />
@@ -82,6 +82,7 @@ export default function Home() {
           <Link
             href="/work/inkfire"
             className="feature-image"
+            data-project-artwork="inkfire"
             aria-label="Explore Inkfire: from roster to ready"
           >
             <ProjectGlyph kind="inkfire" />
@@ -95,6 +96,7 @@ export default function Home() {
           <article className="project-card booking-card">
             <Link
               className="project-visual"
+              data-project-artwork="pga"
               href="/work/pga"
               aria-label="Explore PGA TOUR Superstore: three systems, one appointment"
             >
@@ -103,7 +105,7 @@ export default function Home() {
             <div className="project-caption">
               <div>
                 <p className="eyebrow">PGA TOUR Superstore</p>
-                <h3>
+                <h3 data-project-title="pga">
                   <Link href="/work/pga">
                     Three systems.
                     <br />
@@ -121,6 +123,7 @@ export default function Home() {
           <article className="project-card groove-card">
             <Link
               className="project-visual"
+              data-project-artwork="groove-motive"
               href="/work/groove-motive"
               aria-label="Explore Groove Motive Records: a catalogue you can enter"
             >
@@ -140,7 +143,7 @@ export default function Home() {
             <div className="project-caption">
               <div>
                 <p className="eyebrow">Groove Motive Records</p>
-                <h3>
+                <h3 data-project-title="groove-motive">
                   <Link href="/work/groove-motive">
                     A catalogue
                     <br />
@@ -159,7 +162,7 @@ export default function Home() {
         <article className="system-project">
           <div className="system-copy">
             <p className="eyebrow">ASICS · Shared interface patterns</p>
-            <h3>
+            <h3 data-project-title="asics">
               <Link href="/work/asics">
                 Regional content.
                 <br />
@@ -177,6 +180,7 @@ export default function Home() {
           <Link
             href="/work/asics"
             className="system-art"
+            data-project-artwork="asics"
             aria-label="Explore the ASICS form system"
           >
             <ProjectGlyph kind="forms" />
@@ -196,7 +200,7 @@ export default function Home() {
             )
             .map((p) => (
               <Link className="archive-row" key={p.id} href={`/work/${p.id}`}>
-                <span>{p.name}</span>
+                <span data-project-title={p.id}>{p.name}</span>
                 <span>{p.role}</span>
                 <span>{p.year}</span>
               </Link>

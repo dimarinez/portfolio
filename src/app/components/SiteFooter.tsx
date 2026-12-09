@@ -1,5 +1,5 @@
 import Image from "next/image";
-import Link from "next/link";
+import Link from "./PageLink";
 import BrandSpark from "./BrandSpark";
 export default function SiteFooter() {
   return (

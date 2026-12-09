@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "../../components/PageLink";
 import { notFound } from "next/navigation";
 import { projects } from "../../data";
 import { caseStudies } from "../../case-studies";
@@ -121,7 +121,7 @@ export default async function ProjectPage({ params }: Props) {
             </span>
           </div>
           <p className="eyebrow">{project.name}</p>
-          <h1>{study?.title || project.name}</h1>
+          <h1 data-project-title={slug}>{study?.title || project.name}</h1>
           <div className="case-intro">
             <p className="case-premise">{study?.premise || project.overview}</p>
             <div className="case-role">
@@ -137,46 +137,53 @@ export default async function ProjectPage({ params }: Props) {
               : ""}
           </p>
         </header>
-        {slug === "inkfire" ? (
-          <section
-            className="proof-section case-proof-opening"
-            aria-labelledby="proof-title"
-          >
-            <div className="proof-section-inner">
-              <div className="proof-intro">
-                <p className="eyebrow">An interactive illustration</p>
-                <h2 id="proof-title">
-                  One change.
-                  <br />
-                  Both views.
-                </h2>
-                <p>
-                  Change the name or number. Switch to Pattern to expose the
-                  placement guides. The same details drive both views.
-                </p>
-                <p>
-                  I built this reconstruction for the portfolio to explain the
-                  relationship between artwork and production data. Original
-                  project screens are available below.
-                </p>
+        <div
+          className="case-artifact"
+          data-project-artwork={slug === "inkfire" ? undefined : slug}
+        >
+          {slug === "inkfire" ? (
+            <section
+              className="proof-section case-proof-opening"
+              aria-labelledby="proof-title"
+            >
+              <div className="proof-section-inner">
+                <div className="proof-intro">
+                  <p className="eyebrow">An interactive illustration</p>
+                  <h2 id="proof-title">
+                    One change.
+                    <br />
+                    Both views.
+                  </h2>
+                  <p>
+                    Change the name or number. Switch to Pattern to expose the
+                    placement guides. The same details drive both views.
+                  </p>
+                  <p>
+                    I built this reconstruction for the portfolio to explain the
+                    relationship between artwork and production data. Original
+                    project screens are available below.
+                  </p>
+                </div>
+                <div data-project-artwork="inkfire">
+                  <WorkingProof expanded />
+                </div>
               </div>
-              <WorkingProof expanded />
-            </div>
-          </section>
-        ) : slug === "pga" ? (
-          <BookingStudy />
-        ) : slug === "asics" ? (
-          <FormStudy />
-        ) : slug === "groove-motive" ? (
-          <ProjectFigure
-            src={heroImage}
-            caption={captionFor(heroImage)}
-            feature
-            priority
-          />
-        ) : (
-          <WorkMap slug={slug} />
-        )}
+            </section>
+          ) : slug === "pga" ? (
+            <BookingStudy />
+          ) : slug === "asics" ? (
+            <FormStudy />
+          ) : slug === "groove-motive" ? (
+            <ProjectFigure
+              src={heroImage}
+              caption={captionFor(heroImage)}
+              feature
+              priority
+            />
+          ) : (
+            <WorkMap slug={slug} />
+          )}
+        </div>
         <dl className="case-meta case-facts">
           <div>
             <dt>Project</dt>
@@ -255,7 +262,7 @@ export default async function ProjectPage({ params }: Props) {
         <nav className="case-next" aria-label="Next project">
           <div>
             <p className="eyebrow">Keep looking · {next.name}</p>
-            <h2>
+            <h2 data-project-title={next.id}>
               <Link href={`/work/${next.id}`}>
                 {caseStudies[next.id]?.title}
               </Link>

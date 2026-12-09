@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import "./fonts.css";
+import "./transitions.css";
+import { pageTransitionScript } from "./page-transition-script";
 import SiteHeader from "./components/SiteHeader";
 import SiteFooter from "./components/SiteFooter";
 export const metadata: Metadata = {
@@ -57,6 +59,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <head>
+        <script dangerouslySetInnerHTML={{ __html: pageTransitionScript }} />
         <link
           rel="preload"
           href="/fonts/PPNeueMontreal-Book.woff2"
@@ -78,6 +81,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(person) }}
         />
         <SiteHeader />
+        <div className="transition-registration" aria-hidden="true" />
         {children}
         <SiteFooter />
       </body>
